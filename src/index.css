@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: 30 25% 94%;        /* #f5f0eb - soft luxury soft cream */
+  --surface: 30 18% 89%;   /* #e8e2db - elegant accent panel color */
+  --text: 0 45% 9%;        /* #1f0d0d - luxurious near-black maroon-ink */
+  --muted: 0 15% 38%;      /* #6b5858 - refined medium warm gray */
+  --stroke: 30 15% 80%;    /* #d6cec4 - coordinates with inputs/borders */
+  --maroon: 0 100% 12%;    /* #3d0000 - royal majestic scarlet */
+  --gold: 41 54% 54%;      /* #C9A24B - pristine imperial gold */
+}
+
+@theme {
+  --color-bg: hsl(var(--bg));
+  --color-surface: hsl(var(--surface));
+  --color-text-primary: hsl(var(--text));
+  --color-muted: hsl(var(--muted));
+  --color-stroke: hsl(var(--stroke));
+  --color-maroon: hsl(var(--maroon));
+  --color-gold: hsl(var(--gold));
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  --font-script: "Cormorant Garamond", serif;
+
+  --animate-envelope-open: envelope-open 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-monogram-fade-in: monogram-fade-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  --animate-spin-slow: spin-slow 12s linear infinite;
+  --animate-gradient-shift: gradient-shift 6s ease infinite;
+}
+
+@layer utilities {
+  .accent-gradient {
+    background: linear-gradient(90deg, #C9A24B 0%, #8B6F2E 100%);
+  }
+  
+  .accent-text-gradient {
+    background: linear-gradient(90deg, #C9A24B 0%, #8B6F2E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .batik-pattern-bg {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 30-15 30L15 30z' fill='%233d0000' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  .pattern-tile-divider {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 10 Q20 0 40 10' fill='none' stroke='%23C9A24B' stroke-width='1' stroke-opacity='0.4'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+  }
+}
+
+@keyframes envelope-open {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+@keyframes monogram-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(105vh) rotate(320deg) translateX(40px);
+    opacity: 0;
+  }
+}
+
+/* Custom class for falling petals */
+.falling-petal {
+  position: fixed;
+  top: -24px;
+  pointer-events: none;
+  z-index: 10;
+  animation: petal-fall linear infinite;
+  will-change: transform, opacity;
+}
+
+body {
+  background-color: hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+iframe {
+  border: none;
+}

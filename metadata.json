@@ -1,0 +1,6 @@
+{
+  "name": "Undangan Pernikahan Digital",
+  "description": "Sebuah undangan pernikahan digital premium bertamakan adat Jawa klasik (Raden & Ayu) yang dilengkapi dengan musik latar, galeri foto, cerita cinta, dan RSVP gratis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
